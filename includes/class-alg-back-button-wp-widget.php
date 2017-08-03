@@ -1,0 +1,160 @@
+<?php
+/**
+ * Back Button Widget - WP Widget
+ *
+ * @version 1.0.0
+ * @since   1.0.0
+ * @author  Algoritmika Ltd.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
+
+class Alg_Back_Button_WP_Widget extends WP_Widget {
+
+	/**
+	 * Sets up the widgets name etc
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function __construct() {
+		$widget_ops = array(
+			'classname'   => 'alg_back_button_wp_widget',
+			'description' => __( 'Add back button to your site.', 'back-button-widget' ),
+		);
+		parent::__construct( $widget_ops['classname'], __( 'Back button', 'back-button-widget' ), $widget_ops );
+	}
+
+	/**
+	 * Outputs the content of the widget
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @param   array $args
+	 * @param   array $instance
+	 */
+	function widget( $args, $instance ) {
+		$_button = alg_back_button( $instance['button_label'], $instance['button_class'], $instance['button_style'], $instance['button_type'] );
+		$html = '';
+		$html .= $args['before_widget'];
+		if ( ! empty( $instance['title'] ) ) {
+			$html .= $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ) . $args['after_title'];
+		}
+		$html .= $instance['before_button'] . $_button . $instance['after_button'];
+		$html .= $args['after_widget'];
+		echo $html;
+	}
+
+	/**
+	 * get_widget_option_fields.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function get_widget_option_fields() {
+		return array(
+			'title' => array(
+				'title'   => __( 'Title', 'back-button-widget' ),
+				'default' => '',
+			),
+			'before_button' => array(
+				'title'   => __( 'Before button', 'back-button-widget' ),
+				'default' => '',
+			),
+			'after_button' => array(
+				'title'   => __( 'After button', 'back-button-widget' ),
+				'default' => '',
+			),
+			'button_label' => array(
+				'title'   => __( 'Button label', 'back-button-widget' ),
+				'default' => __( 'Back', 'back-button-widget' ),
+			),
+			'button_class' => array(
+				'title'   => __( 'Button CSS class', 'back-button-widget' ) .
+					'. ' . sprintf( __( 'E.g. try %s', 'back-button-widget' ), '<code>button</code>' ),
+				'default' => '',
+			),
+			'button_style' => array(
+				'title'   => __( 'Button CSS style', 'back-button-widget' ) .
+					'. ' . sprintf( __( 'E.g. try %s', 'back-button-widget' ), '<code>background-color:red;</code>' ),
+				'default' => '',
+			),
+			'button_type' => array(
+				'title'   => __( 'Button Type', 'back-button-widget' ),
+				'default' => 'input',
+				'type'    => 'select',
+				'options' => array(
+					'input'  => __( 'Button', 'back-button-widget' ),
+					'simple' => __( 'Simple text', 'back-button-widget' ),
+				),
+			),
+		);
+	}
+
+	/**
+	 * Outputs the options form on admin
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @param   array $instance The widget options
+	 */
+	function form( $instance ) {
+		$html = '';
+		foreach ( $this->get_widget_option_fields() as $id => $widget_option_field ) {
+			$value = ( ! empty( $instance[ $id ] ) ? $instance[ $id ] : $widget_option_field['default'] );
+			$label = sprintf( '<label for="%s">%s</label>', $this->get_field_id( $id ), $widget_option_field['title'] );
+			if ( ! isset( $widget_option_field['type'] ) ) {
+				$widget_option_field['type'] = 'text';
+			}
+			switch ( $widget_option_field['type'] ) {
+				case 'select':
+					$options = '';
+					foreach ( $widget_option_field['options'] as $option_id => $option_title ) {
+						$options .= sprintf( '<option value="%s"%s>%s</option>', $option_id, selected( $option_id, $value, false ), $option_title );
+					}
+					$field = sprintf( '<select class="widefat" id="%s" name="%s">%s</select>',
+						$this->get_field_id( $id ), $this->get_field_name( $id ), $options );
+					break;
+				default: // 'text'
+					$field = sprintf( '<input class="widefat" id="%s" name="%s" type="text" value="%s">',
+						$this->get_field_id( $id ), $this->get_field_name( $id ), esc_attr( $value ) );
+			}
+			$html .= '<p>' . $label . $field . '</p>';
+		}
+		echo $html;
+	}
+
+	/**
+	 * Processing widget options on save
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @param   array $new_instance The new options
+	 * @param   array $old_instance The previous options
+	 */
+	function update( $new_instance, $old_instance ) {
+		foreach ( $this->get_widget_option_fields() as $id => $widget_option_field ) {
+			if ( empty( $new_instance[ $id ] ) ) {
+				$new_instance[ $id ] = $widget_option_field['default'];
+			}
+		}
+		return $new_instance;
+	}
+}
+
+endif;
+
+if ( ! function_exists( 'register_alg_back_button_wp_widget' ) ) {
+	/**
+	 * register Alg_Back_Button_WP_Widget widget
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function register_alg_back_button_wp_widget() {
+		register_widget( 'Alg_Back_Button_WP_Widget' );
+	}
+}
+add_action( 'widgets_init', 'register_alg_back_button_wp_widget' );
