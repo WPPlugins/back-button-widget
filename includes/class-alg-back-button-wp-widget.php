@@ -1,8 +1,8 @@
 <?php
 /**
- * Back Button Widget - WP Widget
+ * Back Button Widget - WP Widget.
  *
- * @version 1.0.0
+ * @version 1.0.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -14,9 +14,9 @@ if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
 class Alg_Back_Button_WP_Widget extends WP_Widget {
 
 	/**
-	 * Sets up the widgets name etc
+	 * Sets up the widgets name etc.
 	 *
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 * @since   1.0.0
 	 */
 	function __construct() {
@@ -24,11 +24,11 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 			'classname'   => 'alg_back_button_wp_widget',
 			'description' => __( 'Add back button to your site.', 'back-button-widget' ),
 		);
-		parent::__construct( $widget_ops['classname'], __( 'Back button', 'back-button-widget' ), $widget_ops );
+		parent::__construct( $widget_ops['classname'], __( 'Back Button', 'back-button-widget' ), $widget_ops );
 	}
 
 	/**
-	 * Outputs the content of the widget
+	 * Outputs the content of the widget.
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
@@ -50,7 +50,7 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	/**
 	 * get_widget_option_fields.
 	 *
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 * @since   1.0.0
 	 */
 	function get_widget_option_fields() {
@@ -72,17 +72,17 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 				'default' => __( 'Back', 'back-button-widget' ),
 			),
 			'button_class' => array(
-				'title'   => __( 'Button CSS class', 'back-button-widget' ) .
+				'title'   => __( 'Button HTML class', 'back-button-widget' ) .
 					'. ' . sprintf( __( 'E.g. try %s', 'back-button-widget' ), '<code>button</code>' ),
 				'default' => '',
 			),
 			'button_style' => array(
-				'title'   => __( 'Button CSS style', 'back-button-widget' ) .
+				'title'   => __( 'Button HTML style', 'back-button-widget' ) .
 					'. ' . sprintf( __( 'E.g. try %s', 'back-button-widget' ), '<code>background-color:red;</code>' ),
 				'default' => '',
 			),
 			'button_type' => array(
-				'title'   => __( 'Button Type', 'back-button-widget' ),
+				'title'   => __( 'Button type', 'back-button-widget' ),
 				'default' => 'input',
 				'type'    => 'select',
 				'options' => array(
@@ -94,7 +94,7 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	}
 
 	/**
-	 * Outputs the options form on admin
+	 * Outputs the options form on admin.
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
@@ -127,7 +127,7 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	}
 
 	/**
-	 * Processing widget options on save
+	 * Processing widget options on save.
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
@@ -148,7 +148,7 @@ endif;
 
 if ( ! function_exists( 'register_alg_back_button_wp_widget' ) ) {
 	/**
-	 * register Alg_Back_Button_WP_Widget widget
+	 * register Alg_Back_Button_WP_Widget widget.
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0

@@ -1,32 +1,38 @@
 === Back Button Widget ===
-Contributors: algoritmika,anbinder
+Contributors: algoritmika, anbinder
 Donate link: https://www.paypal.me/anbinder
-Tags: back button widget,back button,algoritmika
+Tags: back button widget, back button
 Requires at least: 4.4
-Tested up to: 4.8
-Stable tag: 1.0.0
+Tested up to: 5.1
+Stable tag: 1.0.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Back button widget.
+Back button widget for WordPress.
 
 == Description ==
 
-Back button widget plugin lets you add "Back" button to your site.
+**Back button widget** is a lightweight plugin that lets you add "Back" button to your WordPress site.
 
-Button can be added via widget, `[alg_back_button]` shortcode or `alg_back_button()` function.
+Button can be added via **widget**, `[alg_back_button]` shortcode or `alg_back_button()` function.
 
-You can also style the button, for example output it as simple text or button.
+You can also style the button, for example output it as a simple text or as a button.
 
 = Feedback =
 * We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
 
 == Installation ==
 
-1. Upload the entire 'back-button-widget' folder to the '/wp-content/plugins/' directory.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
+1. Upload the entire plugin folder to the `/wp-content/plugins/` directory.
+2. Activate the plugin through the "Plugins" menu in WordPress.
 
 == Changelog ==
+
+= 1.0.1 - 01/03/2019 =
+* Dev - Widget descriptions updated.
+* Dev - Standard classes added to buttons.
+* Dev - POT file added.
+* Dev - readme.txt updated.
 
 = 1.0.0 - 02/08/2017 =
 * Initial Release.

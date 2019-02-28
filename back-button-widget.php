@@ -1,14 +1,14 @@
 <?php
 /*
 Plugin Name: Back Button Widget
-Plugin URI: http://snippet.fm
-Description: Back button widget.
-Version: 1.0.0
+Plugin URI: https://wpcodebook.com/
+Description: Back button widget for WordPress.
+Version: 1.0.1
 Author: Algoritmika Ltd
 Author URI: http://algoritmika.com
 Text Domain: back-button-widget
 Domain Path: /langs
-Copyright: © 2017 Algoritmika Ltd.
+Copyright: © 2019 Algoritmika Ltd.
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 */
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 if ( ! class_exists( 'Alg_Back_Button_Widget' ) ) :
 
 /**
- * Main Alg_Back_Button_Widget Class
+ * Main Alg_Back_Button_Widget Class.
  *
  * @class   Alg_Back_Button_Widget
  * @version 1.0.0
@@ -32,7 +32,7 @@ final class Alg_Back_Button_Widget {
 	 * @var   string
 	 * @since 1.0.0
 	 */
-	public $version = '1.0.0';
+	public $version = '1.0.1';
 
 	/**
 	 * @var   Alg_Back_Button_Widget The single instance of the class
@@ -41,7 +41,7 @@ final class Alg_Back_Button_Widget {
 	protected static $_instance = null;
 
 	/**
-	 * Main Alg_Back_Button_Widget Instance
+	 * Main Alg_Back_Button_Widget Instance.
 	 *
 	 * Ensures only one instance of Alg_Back_Button_Widget is loaded or can be loaded.
 	 *

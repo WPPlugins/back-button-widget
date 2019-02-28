@@ -1,8 +1,8 @@
 <?php
 /**
- * Back Button Widget - Functions
+ * Back Button Widget - Functions.
  *
- * @version 1.0.0
+ * @version 1.0.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,10 +13,13 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	/**
 	 * alg_back_button.
 	 *
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 * @since   1.0.0
-	 * @todo    (maybe) option to output `<button>` (instead of `<input type="button">`)
-	 * @todo    (maybe) option to enable/disable confirmation (and option for confirmation text)
+	 * @todo    [dev] disable button on no history
+	 * @todo    [dev] (maybe) option to output `<button>` (instead of `<input type="button">`)
+	 * @todo    [dev] (maybe) color picker
+	 * @todo    [feature] predefined CSS styles
+	 * @todo    [feature] (maybe) option to enable/disable confirmation (and option for confirmation text)
 	 */
 	function alg_back_button( $label, $class = '', $style = '', $type = 'input' ) {
 		if ( '' == $label ) {
@@ -24,9 +27,9 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 		}
 		switch ( $type ) {
 			case 'simple':
-				return sprintf( '<a href="javascript:history.back()" class="%s" style="%s">%s</a>', $class, $style, $label );
+				return sprintf( '<a href="javascript:history.back()" class="alg_back_button_simple %s" style="%s">%s</a>', $class, $style, $label );
 			default: // 'input'
-				return sprintf( '<input type="button" value="%s" class="%s" style="%s" onclick="window.history.back()" />', $label, $class, $style );
+				return sprintf( '<input type="button" value="%s" class="alg_back_button_input %s" style="%s" onclick="window.history.back()" />', $label, $class, $style );
 		}
 	}
 }
