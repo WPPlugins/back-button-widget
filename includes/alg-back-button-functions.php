@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Functions.
  *
- * @version 1.0.1
+ * @version 1.1.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,7 +13,7 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	/**
 	 * alg_back_button.
 	 *
-	 * @version 1.0.1
+	 * @version 1.1.0
 	 * @since   1.0.0
 	 * @todo    [dev] disable button on no history
 	 * @todo    [dev] (maybe) option to output `<button>` (instead of `<input type="button">`)
@@ -22,9 +22,7 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	 * @todo    [feature] (maybe) option to enable/disable confirmation (and option for confirmation text)
 	 */
 	function alg_back_button( $label, $class = '', $style = '', $type = 'input' ) {
-		if ( '' == $label ) {
-			$label = __( 'Back', 'back-button-widget' );
-		}
+		$label = ( '' == $label ? __( 'Back', 'back-button-widget' ) : do_shortcode( $label ) );
 		switch ( $type ) {
 			case 'simple':
 				return sprintf( '<a href="javascript:history.back()" class="alg_back_button_simple %s" style="%s">%s</a>', $class, $style, $label );
@@ -53,3 +51,25 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 	}
 }
 add_shortcode( 'alg_back_button', 'alg_back_button_shortcode' );
+
+if ( ! function_exists( 'alg_back_button_translate_shortcode' ) ) {
+	/**
+	 * alg_back_button_translate_shortcode.
+	 *
+	 * @version 1.1.0
+	 * @since   1.1.0
+	 */
+	function alg_back_button_translate_shortcode( $atts, $content = '' ) {
+		// E.g.: `[alg_back_button_translate lang="FR" lang_text="Retour" not_lang_text="Back"]`
+		if ( isset( $atts['lang_text'] ) && isset( $atts['not_lang_text'] ) && ! empty( $atts['lang'] ) ) {
+			return ( ! defined( 'ICL_LANGUAGE_CODE' ) || ! in_array( strtolower( ICL_LANGUAGE_CODE ), array_map( 'trim', explode( ',', strtolower( $atts['lang'] ) ) ) ) ) ?
+				$atts['not_lang_text'] : $atts['lang_text'];
+		}
+		// E.g.: `[alg_back_button_translate lang="FR"]Retour[/alg_back_button_translate][alg_back_button_translate lang="DE"]Zurück[/alg_back_button_translate][alg_back_button_translate not_lang="FR,DE"]Back[/alg_back_button_translate]`
+		return (
+			( ! empty( $atts['lang'] )     && ( ! defined( 'ICL_LANGUAGE_CODE' ) || ! in_array( strtolower( ICL_LANGUAGE_CODE ), array_map( 'trim', explode( ',', strtolower( $atts['lang'] ) ) ) ) ) ) ||
+			( ! empty( $atts['not_lang'] ) &&     defined( 'ICL_LANGUAGE_CODE' ) &&   in_array( strtolower( ICL_LANGUAGE_CODE ), array_map( 'trim', explode( ',', strtolower( $atts['not_lang'] ) ) ) ) )
+		) ? '' : $content;
+	}
+	add_shortcode( 'alg_back_button_translate', 'alg_back_button_translate_shortcode' );
+}
