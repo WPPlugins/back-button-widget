@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Functions.
  *
- * @version 1.1.0
+ * @version 1.1.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,7 +13,7 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	/**
 	 * alg_back_button.
 	 *
-	 * @version 1.1.0
+	 * @version 1.1.1
 	 * @since   1.0.0
 	 * @todo    [dev] disable button on no history
 	 * @todo    [dev] (maybe) option to output `<button>` (instead of `<input type="button">`)
@@ -21,13 +21,14 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	 * @todo    [feature] predefined CSS styles
 	 * @todo    [feature] (maybe) option to enable/disable confirmation (and option for confirmation text)
 	 */
-	function alg_back_button( $label, $class = '', $style = '', $type = 'input' ) {
+	function alg_back_button( $label, $class = '', $style = '', $type = 'input', $js_func = 'back' ) {
 		$label = ( '' == $label ? __( 'Back', 'back-button-widget' ) : do_shortcode( $label ) );
+		$js_function = ( 'back' === $js_func ? 'back()' : 'go(-1)' );
 		switch ( $type ) {
 			case 'simple':
-				return sprintf( '<a href="javascript:history.back()" class="alg_back_button_simple %s" style="%s">%s</a>', $class, $style, $label );
+				return sprintf( '<a href="javascript:history.%s" class="alg_back_button_simple %s" style="%s">%s</a>', $js_function, $class, $style, $label );
 			default: // 'input'
-				return sprintf( '<input type="button" value="%s" class="alg_back_button_input %s" style="%s" onclick="window.history.back()" />', $label, $class, $style );
+				return sprintf( '<input type="button" value="%s" class="alg_back_button_input %s" style="%s" onclick="window.history.%s" />', $label, $class, $style, $js_function );
 		}
 	}
 }
@@ -36,18 +37,19 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 	/**
 	 * alg_back_button_shortcode.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.1
 	 * @since   1.0.0
 	 */
 	function alg_back_button_shortcode( $atts ) {
 		$defaults = array(
-			'label' => __( 'Back', 'back-button-widget' ),
-			'class' => '',
-			'style' => '',
-			'type'  => 'input',
+			'label'   => __( 'Back', 'back-button-widget' ),
+			'class'   => '',
+			'style'   => '',
+			'type'    => 'input',
+			'js_func' => 'back',
 		);
 		$atts = shortcode_atts( $defaults, $atts, 'alg_back_button' );
-		return alg_back_button( $atts['label'], $atts['class'], $atts['style'], $atts['type'] );
+		return alg_back_button( $atts['label'], $atts['class'], $atts['style'], $atts['type'], $atts['js_func'] );
 	}
 }
 add_shortcode( 'alg_back_button', 'alg_back_button_shortcode' );

@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - WP Widget.
  *
- * @version 1.0.1
+ * @version 1.1.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -30,13 +30,13 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	/**
 	 * Outputs the content of the widget.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.1
 	 * @since   1.0.0
 	 * @param   array $args
 	 * @param   array $instance
 	 */
 	function widget( $args, $instance ) {
-		$_button = alg_back_button( $instance['button_label'], $instance['button_class'], $instance['button_style'], $instance['button_type'] );
+		$_button = alg_back_button( $instance['button_label'], $instance['button_class'], $instance['button_style'], $instance['button_type'], $instance['button_js_func'] );
 		$html = '';
 		$html .= $args['before_widget'];
 		if ( ! empty( $instance['title'] ) ) {
@@ -50,7 +50,7 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	/**
 	 * get_widget_option_fields.
 	 *
-	 * @version 1.0.1
+	 * @version 1.1.1
 	 * @since   1.0.0
 	 */
 	function get_widget_option_fields() {
@@ -88,6 +88,15 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 				'options' => array(
 					'input'  => __( 'Button', 'back-button-widget' ),
 					'simple' => __( 'Simple text', 'back-button-widget' ),
+				),
+			),
+			'button_js_func' => array(
+				'title'   => __( 'Button JS function', 'back-button-widget' ),
+				'default' => 'back',
+				'type'    => 'select',
+				'options' => array(
+					'back'   => 'back',
+					'go'     => 'go(-1)',
 				),
 			),
 		);

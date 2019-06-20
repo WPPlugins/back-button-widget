@@ -1,5 +1,5 @@
-#: includes/alg-back-button-functions.php:26
-#: includes/alg-back-button-functions.php:46
+#: includes/alg-back-button-functions.php:25
+#: includes/alg-back-button-functions.php:45
 #: includes/class-alg-back-button-wp-widget.php:72
 msgid "Back"
 msgstr ""
@@ -52,4 +52,8 @@ msgstr ""
 
 #: includes/class-alg-back-button-wp-widget.php:90
 msgid "Simple text"
+msgstr ""
+
+#: includes/class-alg-back-button-wp-widget.php:94
+msgid "Button JS function"
 msgstr ""
