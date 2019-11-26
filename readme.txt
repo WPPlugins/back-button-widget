@@ -3,8 +3,8 @@ Contributors: algoritmika, anbinder
 Donate link: https://www.paypal.me/anbinder
 Tags: back button widget, back button
 Requires at least: 4.4
-Tested up to: 5.2
-Stable tag: 1.1.1
+Tested up to: 5.3
+Stable tag: 1.1.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -27,6 +27,10 @@ You can also style the button, for example output it as a simple text or as a bu
 2. Activate the plugin through the "Plugins" menu in WordPress.
 
 == Changelog ==
+
+= 1.1.2 - 26/11/2019 =
+* Minor code refactoring.
+* Tested up to: 5.3.
 
 = 1.1.1 - 21/06/2019 =
 * Dev - "Button JS function" option added.

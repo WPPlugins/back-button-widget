@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - WP Widget.
  *
- * @version 1.1.1
+ * @version 1.1.2
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -105,7 +105,7 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	/**
 	 * Outputs the options form on admin.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.2
 	 * @since   1.0.0
 	 * @param   array $instance The widget options
 	 */
@@ -117,17 +117,20 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 			if ( ! isset( $widget_option_field['type'] ) ) {
 				$widget_option_field['type'] = 'text';
 			}
+			if ( ! isset( $widget_option_field['class'] ) ) {
+				$widget_option_field['class'] = 'widefat';
+			}
 			switch ( $widget_option_field['type'] ) {
 				case 'select':
 					$options = '';
 					foreach ( $widget_option_field['options'] as $option_id => $option_title ) {
 						$options .= sprintf( '<option value="%s"%s>%s</option>', $option_id, selected( $option_id, $value, false ), $option_title );
 					}
-					$field = sprintf( '<select class="widefat" id="%s" name="%s">%s</select>',
+					$field = sprintf( '<select class="' . $widget_option_field['class'] . '" id="%s" name="%s">%s</select>',
 						$this->get_field_id( $id ), $this->get_field_name( $id ), $options );
 					break;
-				default: // 'text'
-					$field = sprintf( '<input class="widefat" id="%s" name="%s" type="text" value="%s">',
+				default: // e.g. 'text'
+					$field = sprintf( '<input class="' . $widget_option_field['class'] . '" id="%s" name="%s" type="' . $widget_option_field['type'] . '" value="%s">',
 						$this->get_field_id( $id ), $this->get_field_name( $id ), esc_attr( $value ) );
 			}
 			$html .= '<p>' . $label . $field . '</p>';

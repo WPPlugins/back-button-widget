@@ -3,9 +3,9 @@
 Plugin Name: Back Button Widget
 Plugin URI: https://wpcodebook.com/
 Description: Back button widget for WordPress.
-Version: 1.1.1
+Version: 1.1.2
 Author: Algoritmika Ltd
-Author URI: http://algoritmika.com
+Author URI: https://algoritmika.com
 Text Domain: back-button-widget
 Domain Path: /langs
 Copyright: © 2019 Algoritmika Ltd.
@@ -32,7 +32,7 @@ final class Alg_Back_Button_Widget {
 	 * @var   string
 	 * @since 1.0.0
 	 */
-	public $version = '1.1.1';
+	public $version = '1.1.2';
 
 	/**
 	 * @var   Alg_Back_Button_Widget The single instance of the class
