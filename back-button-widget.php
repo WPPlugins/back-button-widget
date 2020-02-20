@@ -1,14 +1,14 @@
 <?php
 /*
 Plugin Name: Back Button Widget
-Plugin URI: https://wpcodebook.com/
+Plugin URI: https://wpfactory.com/item/back-button-widget-wordpress-plugin/
 Description: Back button widget for WordPress.
-Version: 1.1.2
+Version: 1.2.0
 Author: Algoritmika Ltd
 Author URI: https://algoritmika.com
 Text Domain: back-button-widget
 Domain Path: /langs
-Copyright: © 2019 Algoritmika Ltd.
+Copyright: © 2020 Algoritmika Ltd.
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 */
@@ -21,7 +21,7 @@ if ( ! class_exists( 'Alg_Back_Button_Widget' ) ) :
  * Main Alg_Back_Button_Widget Class.
  *
  * @class   Alg_Back_Button_Widget
- * @version 1.0.0
+ * @version 1.2.0
  * @since   1.0.0
  */
 final class Alg_Back_Button_Widget {
@@ -32,7 +32,7 @@ final class Alg_Back_Button_Widget {
 	 * @var   string
 	 * @since 1.0.0
 	 */
-	public $version = '1.1.2';
+	public $version = '1.2.0';
 
 	/**
 	 * @var   Alg_Back_Button_Widget The single instance of the class
@@ -60,18 +60,43 @@ final class Alg_Back_Button_Widget {
 	/**
 	 * Alg_Back_Button_Widget Constructor.
 	 *
-	 * @version 1.0.0
+	 * @version 1.2.0
 	 * @since   1.0.0
 	 * @access  public
 	 */
 	function __construct() {
 
+		// Check for active plugins
+		if ( 'back-button-widget.php' === basename( __FILE__ ) && $this->is_plugin_active( 'back-button-widget-pro/back-button-widget-pro.php' ) ) {
+			return;
+		}
+
 		// Set up localisation
 		load_plugin_textdomain( 'back-button-widget', false, dirname( plugin_basename( __FILE__ ) ) . '/langs/' );
+
+		// Pro
+		if ( 'back-button-widget-pro.php' === basename( __FILE__ ) ) {
+			require_once( 'includes/pro/class-alg-back-button-widget-pro.php' );
+		}
 
 		// Include required files
 		$this->includes();
 
+	}
+
+	/**
+	 * is_plugin_active.
+	 *
+	 * @version 1.2.0
+	 * @since   1.2.0
+	 */
+	function is_plugin_active( $plugin ) {
+		return ( function_exists( 'is_plugin_active' ) ? is_plugin_active( $plugin ) :
+			(
+				in_array( $plugin, apply_filters( 'active_plugins', ( array ) get_option( 'active_plugins', array() ) ) ) ||
+				( is_multisite() && array_key_exists( $plugin, ( array ) get_site_option( 'active_sitewide_plugins', array() ) ) )
+			)
+		);
 	}
 
 	/**

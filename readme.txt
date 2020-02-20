@@ -1,10 +1,9 @@
 === Back Button Widget ===
 Contributors: algoritmika, anbinder
-Donate link: https://www.paypal.me/anbinder
 Tags: back button widget, back button
 Requires at least: 4.4
 Tested up to: 5.3
-Stable tag: 1.1.2
+Stable tag: 1.2.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,7 +18,9 @@ Button can be added via **widget**, `[alg_back_button]` shortcode or `alg_back_b
 You can also style the button, for example output it as a simple text or as a button.
 
 = Feedback =
+
 * We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
+* [Visit plugin site](https://wpfactory.com/item/back-button-widget-wordpress-plugin/).
 
 == Installation ==
 
@@ -28,8 +29,13 @@ You can also style the button, for example output it as a simple text or as a bu
 
 == Changelog ==
 
+= 1.2.0 - 20/02/2020 =
+* Dev - "Hide on front page" option added.
+* Dev - Code refactoring.
+* Link to Pro version added.
+
 = 1.1.2 - 26/11/2019 =
-* Minor code refactoring.
+* Dev - Minor code refactoring.
 * Tested up to: 5.3.
 
 = 1.1.1 - 21/06/2019 =
