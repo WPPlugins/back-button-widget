@@ -3,7 +3,7 @@
 Plugin Name: Back Button Widget
 Plugin URI: https://wpfactory.com/item/back-button-widget-wordpress-plugin/
 Description: Back button widget for WordPress.
-Version: 1.2.0
+Version: 1.2.1
 Author: Algoritmika Ltd
 Author URI: https://algoritmika.com
 Text Domain: back-button-widget
@@ -21,7 +21,7 @@ if ( ! class_exists( 'Alg_Back_Button_Widget' ) ) :
  * Main Alg_Back_Button_Widget Class.
  *
  * @class   Alg_Back_Button_Widget
- * @version 1.2.0
+ * @version 1.2.1
  * @since   1.0.0
  */
 final class Alg_Back_Button_Widget {
@@ -32,7 +32,7 @@ final class Alg_Back_Button_Widget {
 	 * @var   string
 	 * @since 1.0.0
 	 */
-	public $version = '1.2.0';
+	public $version = '1.2.1';
 
 	/**
 	 * @var   Alg_Back_Button_Widget The single instance of the class
@@ -60,7 +60,7 @@ final class Alg_Back_Button_Widget {
 	/**
 	 * Alg_Back_Button_Widget Constructor.
 	 *
-	 * @version 1.2.0
+	 * @version 1.2.1
 	 * @since   1.0.0
 	 * @access  public
 	 */
@@ -81,6 +81,11 @@ final class Alg_Back_Button_Widget {
 
 		// Include required files
 		$this->includes();
+
+		// Admin
+		if ( is_admin() ) {
+			$this->admin();
+		}
 
 	}
 
@@ -108,6 +113,47 @@ final class Alg_Back_Button_Widget {
 	function includes() {
 		require_once( 'includes/alg-back-button-functions.php' );
 		require_once( 'includes/class-alg-back-button-wp-widget.php' );
+	}
+
+	/**
+	 * admin.
+	 *
+	 * @version 1.2.1
+	 * @since   1.2.1
+	 */
+	function admin() {
+		// Action links
+		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'action_links' ) );
+		// Version update
+		if ( get_option( 'alg_back_button_widget_version', '' ) !== $this->version ) {
+			add_action( 'admin_init', array( $this, 'version_updated' ) );
+		}
+	}
+
+	/**
+	 * action_links.
+	 *
+	 * @version 1.2.1
+	 * @since   1.2.1
+	 * @param   mixed $links
+	 * @return  array
+	 */
+	function action_links( $links ) {
+		$custom_links = array();
+		if ( 'back-button-widget.php' === basename( __FILE__ ) ) {
+			$custom_links[] = '<a target="_blank" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">' . __( 'Go Pro', 'back-button-widget' ) . '</a>';
+		}
+		return array_merge( $custom_links, $links );
+	}
+
+	/**
+	 * version_updated.
+	 *
+	 * @version 1.2.1
+	 * @since   1.2.1
+	 */
+	function version_updated() {
+		update_option( 'alg_back_button_widget_version', $this->version );
 	}
 
 	/**

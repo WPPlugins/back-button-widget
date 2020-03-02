@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: back button widget, back button
 Requires at least: 4.4
 Tested up to: 5.3
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -28,6 +28,10 @@ You can also style the button, for example output it as a simple text or as a bu
 2. Activate the plugin through the "Plugins" menu in WordPress.
 
 == Changelog ==
+
+= 1.2.1 - 03/03/2020 =
+* Dev - Admin action links added.
+* Dev - Plugin version is saved in site options now.
 
 = 1.2.0 - 20/02/2020 =
 * Dev - "Hide on front page" option added.
