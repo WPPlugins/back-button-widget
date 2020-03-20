@@ -1,4 +1,4 @@
-#: back-button-widget.php:144
+#: back-button-widget.php:145
 msgid "Go Pro"
 msgstr ""
 

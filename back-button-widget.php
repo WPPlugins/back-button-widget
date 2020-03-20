@@ -3,7 +3,7 @@
 Plugin Name: Back Button Widget
 Plugin URI: https://wpfactory.com/item/back-button-widget-wordpress-plugin/
 Description: Back button widget for WordPress.
-Version: 1.2.1
+Version: 1.2.2
 Author: Algoritmika Ltd
 Author URI: https://algoritmika.com
 Text Domain: back-button-widget
@@ -21,7 +21,7 @@ if ( ! class_exists( 'Alg_Back_Button_Widget' ) ) :
  * Main Alg_Back_Button_Widget Class.
  *
  * @class   Alg_Back_Button_Widget
- * @version 1.2.1
+ * @version 1.2.2
  * @since   1.0.0
  */
 final class Alg_Back_Button_Widget {
@@ -32,7 +32,7 @@ final class Alg_Back_Button_Widget {
 	 * @var   string
 	 * @since 1.0.0
 	 */
-	public $version = '1.2.1';
+	public $version = '1.2.2';
 
 	/**
 	 * @var   Alg_Back_Button_Widget The single instance of the class
@@ -133,7 +133,7 @@ final class Alg_Back_Button_Widget {
 	/**
 	 * action_links.
 	 *
-	 * @version 1.2.1
+	 * @version 1.2.2
 	 * @since   1.2.1
 	 * @param   mixed $links
 	 * @return  array
@@ -141,7 +141,8 @@ final class Alg_Back_Button_Widget {
 	function action_links( $links ) {
 		$custom_links = array();
 		if ( 'back-button-widget.php' === basename( __FILE__ ) ) {
-			$custom_links[] = '<a target="_blank" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">' . __( 'Go Pro', 'back-button-widget' ) . '</a>';
+			$custom_links[] = '<a target="_blank" style="font-weight: bold; color: green;" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">' .
+				__( 'Go Pro', 'back-button-widget' ) . '</a>';
 		}
 		return array_merge( $custom_links, $links );
 	}

@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Functions.
  *
- * @version 1.2.0
+ * @version 1.2.2
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -40,7 +40,7 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 	/**
 	 * alg_back_button_shortcode.
 	 *
-	 * @version 1.2.0
+	 * @version 1.2.2
 	 * @since   1.0.0
 	 */
 	function alg_back_button_shortcode( $atts ) {
@@ -51,8 +51,16 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 			'type'               => 'input',
 			'js_func'            => 'back',
 			'hide_on_front_page' => 'no',
+			'lang'               => '',
+			'not_lang_text'      => '',
 		);
 		$atts = shortcode_atts( $defaults, $atts, 'alg_back_button' );
+		if (
+			! empty( $atts['not_lang_text'] ) && ! empty( $atts['lang'] ) &&
+			( ! defined( 'ICL_LANGUAGE_CODE' ) || ! in_array( strtolower( ICL_LANGUAGE_CODE ), array_map( 'trim', explode( ',', strtolower( $atts['lang'] ) ) ) ) )
+		) {
+			$atts['label'] = $atts['not_lang_text'];
+		}
 		return alg_back_button( $atts['label'], $atts['class'], $atts['style'], $atts['type'], $atts['js_func'], $atts['hide_on_front_page'] );
 	}
 }

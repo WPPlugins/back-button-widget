@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: back button widget, back button
 Requires at least: 4.4
 Tested up to: 5.3
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -28,6 +28,10 @@ You can also style the button, for example output it as a simple text or as a bu
 2. Activate the plugin through the "Plugins" menu in WordPress.
 
 == Changelog ==
+
+= 1.2.2 - 20/03/2020 =
+* Dev - Shortcodes - `[alg_back_button]` - Language (i.e. translation) attributes (`lang` and `not_lang_text`) added.
+* Dev - Admin action links text updated.
 
 = 1.2.1 - 03/03/2020 =
 * Dev - Admin action links added.
