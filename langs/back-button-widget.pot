@@ -2,8 +2,8 @@
 msgid "Go Pro"
 msgstr ""
 
-#: includes/alg-back-button-functions.php:28
-#: includes/alg-back-button-functions.php:48
+#: includes/alg-back-button-functions.php:29
+#: includes/alg-back-button-functions.php:50
 #: includes/class-alg-back-button-wp-widget.php:79
 msgid "Back"
 msgstr ""

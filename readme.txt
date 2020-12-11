@@ -2,8 +2,8 @@
 Contributors: algoritmika, anbinder
 Tags: back button widget, back button
 Requires at least: 4.4
-Tested up to: 5.5
-Stable tag: 1.2.3
+Tested up to: 5.6
+Stable tag: 1.2.4
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -28,6 +28,10 @@ You can also style the button, for example output it as a simple text or as a bu
 2. Activate the plugin through the "Plugins" menu in WordPress.
 
 == Changelog ==
+
+= 1.2.4 - 11/12/2020 =
+* Dev - Shortcodes - `[alg_back_button]` - `fa` (Font Awesome) attribute added.
+* Tested up to: 5.6.
 
 = 1.2.3 - 31/08/2020 =
 * Tested up to: 5.5.

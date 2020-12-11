@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Functions.
  *
- * @version 1.2.2
+ * @version 1.2.4
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -15,6 +15,7 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	 *
 	 * @version 1.2.0
 	 * @since   1.0.0
+	 * @todo    [next] https://wordpress.org/support/topic/any-way-to-edit-or-use-this-to-add-a-custom-javascript-link/
 	 * @todo    [dev] disable button on no history
 	 * @todo    [dev] (maybe) option to output `<button>` (instead of `<input type="button">`)
 	 * @todo    [dev] (maybe) color picker
@@ -40,8 +41,9 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 	/**
 	 * alg_back_button_shortcode.
 	 *
-	 * @version 1.2.2
+	 * @version 1.2.4
 	 * @since   1.0.0
+	 * @todo    [now] add `fa` to the widget params (and maybe to the function params as well)
 	 */
 	function alg_back_button_shortcode( $atts ) {
 		$defaults = array(
@@ -53,9 +55,13 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 			'hide_on_front_page' => 'no',
 			'lang'               => '',
 			'not_lang_text'      => '',
+			'fa'                 => '', // e.g. `fas fa-angle-double-left`
 		);
 		$atts = shortcode_atts( $defaults, $atts, 'alg_back_button' );
-		if (
+		if ( ! empty( $atts['fa'] ) ) {
+			$atts['label'] = '<i class="' . $atts['fa'] . '"></i>';
+			$atts['type']  = 'simple';
+		} elseif (
 			! empty( $atts['not_lang_text'] ) && ! empty( $atts['lang'] ) &&
 			( ! defined( 'ICL_LANGUAGE_CODE' ) || ! in_array( strtolower( ICL_LANGUAGE_CODE ), array_map( 'trim', explode( ',', strtolower( $atts['lang'] ) ) ) ) )
 		) {
