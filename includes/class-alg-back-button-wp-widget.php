@@ -4,6 +4,7 @@
  *
  * @version 1.2.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
@@ -32,6 +33,7 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	 *
 	 * @version 1.2.0
 	 * @since   1.0.0
+	 *
 	 * @param   array $args
 	 * @param   array $instance
 	 */
@@ -126,6 +128,7 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	 *
 	 * @version 1.2.0
 	 * @since   1.0.0
+	 *
 	 * @param   array $instance The widget options
 	 */
 	function form( $instance ) {
@@ -164,6 +167,7 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @param   array $new_instance The new options
 	 * @param   array $old_instance The previous options
 	 */

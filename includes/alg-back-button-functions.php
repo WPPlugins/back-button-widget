@@ -2,8 +2,9 @@
 /**
  * Back Button Widget - Functions.
  *
- * @version 1.2.4
+ * @version 1.3.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
@@ -13,8 +14,10 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	/**
 	 * alg_back_button.
 	 *
-	 * @version 1.2.0
+	 * @version 1.3.0
 	 * @since   1.0.0
+	 *
+	 * @todo    [next] add `title` param
 	 * @todo    [next] https://wordpress.org/support/topic/any-way-to-edit-or-use-this-to-add-a-custom-javascript-link/
 	 * @todo    [dev] disable button on no history
 	 * @todo    [dev] (maybe) option to output `<button>` (instead of `<input type="button">`)
@@ -29,6 +32,8 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 		$label       = ( '' == $label ? __( 'Back', 'back-button-widget' ) : do_shortcode( $label ) );
 		$js_function = ( 'back' === $js_func ? 'back()' : 'go(-1)' );
 		switch ( $type ) {
+			case 'href':
+				return sprintf( 'javascript:history.%s', $js_function );
 			case 'simple':
 				return sprintf( '<a href="javascript:history.%s" class="alg_back_button_simple %s" style="%s">%s</a>', $js_function, $class, $style, $label );
 			default: // 'input'
@@ -43,7 +48,8 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 	 *
 	 * @version 1.2.4
 	 * @since   1.0.0
-	 * @todo    [now] add `fa` to the widget params (and maybe to the function params as well)
+	 *
+	 * @todo    [next] add `fa` to the widget params (and maybe to the function params as well)
 	 */
 	function alg_back_button_shortcode( $atts ) {
 		$defaults = array(

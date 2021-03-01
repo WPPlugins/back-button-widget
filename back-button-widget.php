@@ -3,12 +3,12 @@
 Plugin Name: Back Button Widget
 Plugin URI: https://wpfactory.com/item/back-button-widget-wordpress-plugin/
 Description: Back button widget for WordPress.
-Version: 1.2.4
+Version: 1.3.0
 Author: Algoritmika Ltd
 Author URI: https://algoritmika.com
 Text Domain: back-button-widget
 Domain Path: /langs
-Copyright: © 2020 Algoritmika Ltd.
+Copyright: © 2021 Algoritmika Ltd.
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 */
@@ -20,9 +20,10 @@ if ( ! class_exists( 'Alg_Back_Button_Widget' ) ) :
 /**
  * Main Alg_Back_Button_Widget Class.
  *
- * @class   Alg_Back_Button_Widget
- * @version 1.2.2
+ * @version 1.3.0
  * @since   1.0.0
+ *
+ * @class   Alg_Back_Button_Widget
  */
 final class Alg_Back_Button_Widget {
 
@@ -32,7 +33,7 @@ final class Alg_Back_Button_Widget {
 	 * @var   string
 	 * @since 1.0.0
 	 */
-	public $version = '1.2.4';
+	public $version = '1.3.0';
 
 	/**
 	 * @var   Alg_Back_Button_Widget The single instance of the class
@@ -47,6 +48,7 @@ final class Alg_Back_Button_Widget {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @static
 	 * @return  Alg_Back_Button_Widget - Main instance
 	 */
@@ -60,8 +62,9 @@ final class Alg_Back_Button_Widget {
 	/**
 	 * Alg_Back_Button_Widget Constructor.
 	 *
-	 * @version 1.2.1
+	 * @version 1.3.0
 	 * @since   1.0.0
+	 *
 	 * @access  public
 	 */
 	function __construct() {
@@ -72,7 +75,7 @@ final class Alg_Back_Button_Widget {
 		}
 
 		// Set up localisation
-		load_plugin_textdomain( 'back-button-widget', false, dirname( plugin_basename( __FILE__ ) ) . '/langs/' );
+		add_action( 'init', array( $this, 'localize' ) );
 
 		// Pro
 		if ( 'back-button-widget-pro.php' === basename( __FILE__ ) ) {
@@ -105,6 +108,16 @@ final class Alg_Back_Button_Widget {
 	}
 
 	/**
+	 * localize.
+	 *
+	 * @version 1.3.0
+	 * @since   1.3.0
+	 */
+	function localize() {
+		load_plugin_textdomain( 'back-button-widget', false, dirname( plugin_basename( __FILE__ ) ) . '/langs/' );
+	}
+
+	/**
 	 * Include required core files used in admin and on the frontend.
 	 *
 	 * @version 1.0.0
@@ -118,10 +131,12 @@ final class Alg_Back_Button_Widget {
 	/**
 	 * admin.
 	 *
-	 * @version 1.2.1
+	 * @version 1.3.0
 	 * @since   1.2.1
 	 */
 	function admin() {
+		// Settings
+		require_once( 'includes/settings/class-alg-back-button-settings.php' );
 		// Action links
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'action_links' ) );
 		// Version update
@@ -133,13 +148,15 @@ final class Alg_Back_Button_Widget {
 	/**
 	 * action_links.
 	 *
-	 * @version 1.2.2
+	 * @version 1.3.0
 	 * @since   1.2.1
+	 *
 	 * @param   mixed $links
 	 * @return  array
 	 */
 	function action_links( $links ) {
 		$custom_links = array();
+		$custom_links[] = '<a href="' . admin_url( 'options-general.php?page=alg-back-button-settings' ) . '">' . __( 'Settings', 'back-button-widget' ) . '</a>';
 		if ( 'back-button-widget.php' === basename( __FILE__ ) ) {
 			$custom_links[] = '<a target="_blank" style="font-weight: bold; color: green;" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">' .
 				__( 'Go Pro', 'back-button-widget' ) . '</a>';
@@ -162,6 +179,7 @@ final class Alg_Back_Button_Widget {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @return  string
 	 */
 	function plugin_url() {
@@ -173,6 +191,7 @@ final class Alg_Back_Button_Widget {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @return  string
 	 */
 	function plugin_path() {
@@ -189,7 +208,10 @@ if ( ! function_exists( 'alg_back_button_widget' ) ) {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @return  Alg_Back_Button_Widget
+	 *
+	 * @todo    [maybe] `plugins_loaded`?
 	 */
 	function alg_back_button_widget() {
 		return Alg_Back_Button_Widget::instance();
