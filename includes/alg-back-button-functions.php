@@ -17,13 +17,13 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	 * @version 1.3.0
 	 * @since   1.0.0
 	 *
-	 * @todo    [next] add `title` param
-	 * @todo    [next] https://wordpress.org/support/topic/any-way-to-edit-or-use-this-to-add-a-custom-javascript-link/
-	 * @todo    [dev] disable button on no history
-	 * @todo    [dev] (maybe) option to output `<button>` (instead of `<input type="button">`)
-	 * @todo    [dev] (maybe) color picker
-	 * @todo    [feature] predefined CSS styles
-	 * @todo    [feature] (maybe) option to enable/disable confirmation (and option for confirmation text)
+	 * @todo    [next] (dev) add `title` param
+	 * @todo    [next] (dev) https://wordpress.org/support/topic/any-way-to-edit-or-use-this-to-add-a-custom-javascript-link/
+	 * @todo    [later] (feature) disable button on "no history"
+	 * @todo    [later] (feature) predefined CSS styles
+	 * @todo    [maybe] (dev) option to output `<button>` (instead of `<input type="button">`)
+	 * @todo    [maybe] (dev) color picker
+	 * @todo    [maybe] (feature) option to enable/disable confirmation (and option for confirmation text)
 	 */
 	function alg_back_button( $label, $class = '', $style = '', $type = 'input', $js_func = 'back', $hide_on_front_page = 'no' ) {
 		if ( apply_filters( 'alg_back_button_widget_do_hide', false, $hide_on_front_page ) ) {
@@ -49,7 +49,7 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 	 * @version 1.2.4
 	 * @since   1.0.0
 	 *
-	 * @todo    [next] add `fa` to the widget params (and maybe to the function params as well)
+	 * @todo    [next] (dev) add `fa` to the widget params (and maybe to the function params as well)
 	 */
 	function alg_back_button_shortcode( $atts ) {
 		$defaults = array(

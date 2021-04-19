@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Settings.
  *
- * @version 1.3.0
+ * @version 1.4.0
  * @since   1.3.0
  *
  * @author  Algoritmika Ltd.
@@ -30,7 +30,7 @@ class Alg_Back_Button_Settings {
 	 * @version 1.3.0
 	 * @since   1.3.0
 	 *
-	 * @todo    [later] add "reset settings" link
+	 * @todo    [later] (dev) add "reset settings" link
 	 */
 	function __construct() {
 		add_action( 'admin_menu', array( $this, 'add_plugin_page' ) );
@@ -71,7 +71,7 @@ class Alg_Back_Button_Settings {
 	/**
 	 * Register and add settings.
 	 *
-	 * @version 1.3.0
+	 * @version 1.4.0
 	 * @since   1.3.0
 	 */
 	function page_init() {
@@ -80,256 +80,292 @@ class Alg_Back_Button_Settings {
 			'alg_back_button',
 			array( $this, 'sanitize' )
 		);
-
-		add_settings_section(
-			'alg_back_button_section_widget',
-			__( 'Widget', 'back-button-widget' ),
-			array( $this, 'print_widget_section_info' ),
-			'alg-back-button-settings'
-		);
-
-		add_settings_section(
-			'alg_back_button_section_shortcode',
-			__( 'Shortcode', 'back-button-widget' ),
-			array( $this, 'print_shortcode_section_info' ),
-			'alg-back-button-settings'
-		);
-
-		add_settings_section(
-			'alg_back_button_section_menu',
-			__( 'Menu Options', 'back-button-widget' ),
-			array( $this, 'print_menu_section_info' ),
-			'alg-back-button-settings'
-		);
-
-		add_settings_field(
-			'menu_enabled',
-			__( 'Enable section', 'back-button-widget' ),
-			array( $this, 'menu_enabled_callback' ),
-			'alg-back-button-settings',
-			'alg_back_button_section_menu'
-		);
-
-		add_settings_field(
-			'menu_theme_locations',
-			__( 'Menu location(s)', 'back-button-widget' ),
-			array( $this, 'menu_theme_locations_callback' ),
-			'alg-back-button-settings',
-			'alg_back_button_section_menu'
-		);
-
-		add_settings_field(
-			'menu_ids',
-			__( 'Menu(s)', 'back-button-widget' ),
-			array( $this, 'menu_ids_callback' ),
-			'alg-back-button-settings',
-			'alg_back_button_section_menu'
-		);
-
-		add_settings_field(
-			'menu_button',
-			__( 'Button', 'back-button-widget' ),
-			array( $this, 'menu_button_callback' ),
-			'alg-back-button-settings',
-			'alg_back_button_section_menu'
-		);
-
-		add_settings_field(
-			'menu_item_template',
-			__( 'Item template', 'back-button-widget' ),
-			array( $this, 'menu_item_template_callback' ),
-			'alg-back-button-settings',
-			'alg_back_button_section_menu'
-		);
-
-		add_settings_field(
-			'menu_replace_url_enabled',
-			__( 'Replace URL', 'back-button-widget' ),
-			array( $this, 'menu_replace_url_enabled_callback' ),
-			'alg-back-button-settings',
-			'alg_back_button_section_menu'
-		);
+		$current_section = false;
+		foreach ( $this->get_settings() as $option ) {
+			if ( 'section' === $option['type'] ) {
+				$current_section = $option['id'];
+				add_settings_section(
+					'alg_back_button_section_' . $option['id'],
+					'<span class="dashicons dashicons-admin-page" style="color:green;"></span>' . ' ' . $option['title'],
+					array( $this, 'section_desc' ),
+					'alg-back-button-settings'
+				);
+			} else {
+				add_settings_field(
+					$option['id'],
+					$option['title'],
+					array( $this, 'output' ),
+					'alg-back-button-settings',
+					'alg_back_button_section_' . $current_section,
+					$option
+				);
+			}
+		}
 	}
 
 	/**
 	 * Sanitize each setting field as needed.
 	 *
-	 * @version 1.3.0
+	 * @version 1.4.0
 	 * @since   1.3.0
 	 *
 	 * @param   array $input Contains all settings fields as array keys
 	 */
 	function sanitize( $input ) {
 		$new_input = array();
-		if ( isset( $input['menu_enabled'] ) ) {
-			$new_input['menu_enabled'] = sanitize_text_field( $input['menu_enabled'] );
-		}
-		if ( isset( $input['menu_theme_locations'] ) ) {
-			$new_input['menu_theme_locations'] = array_map( 'sanitize_text_field', $input['menu_theme_locations'] );
-		}
-		if ( isset( $input['menu_ids'] ) ) {
-			$new_input['menu_ids'] = array_map( 'sanitize_text_field', $input['menu_ids'] );
-		}
-		if ( isset( $input['menu_button'] ) ) {
-			$new_input['menu_button'] = wp_kses_post( trim( wp_unslash( $input['menu_button'] ) ) );
-		}
-		if ( isset( $input['menu_item_template'] ) ) {
-			$new_input['menu_item_template'] = wp_kses_post( trim( wp_unslash( $input['menu_item_template'] ) ) );
-		}
-		if ( isset( $input['menu_replace_url_enabled'] ) ) {
-			$new_input['menu_replace_url_enabled'] = sanitize_text_field( $input['menu_replace_url_enabled'] );
+		foreach ( $this->get_settings() as $option ) {
+			if ( 'section' === $option['type'] ) {
+				continue;
+			}
+			if ( isset( $input[ $option['id'] ] ) ) {
+				switch ( $option['type'] ) {
+					case 'multiselect':
+						$new_input[ $option['id'] ] = array_map( 'sanitize_text_field', $input[ $option['id'] ] );
+						break;
+					case 'text':
+						$new_input[ $option['id'] ] = wp_kses_post( trim( wp_unslash( $input[ $option['id'] ] ) ) );
+						break;
+					default: // e.g. `select`, `number`, etc.
+						$new_input[ $option['id'] ] = sanitize_text_field( $input[ $option['id'] ] );
+				}
+			}
 		}
 		return $new_input;
 	}
 
 	/**
-	 * Print the Section text.
+	 * output.
 	 *
-	 * @version 1.3.0
-	 * @since   1.3.0
+	 * @version 1.4.0
+	 * @since   1.4.0
+	 *
+	 * @todo    [next] (dev) `multiselect`, `select`: select2
+	 * @todo    [maybe] (dev) `multiselect`, `select`: check if `! empty( $select_options )`?
 	 */
-	function print_widget_section_info() {
-		echo '<p>' .
-			sprintf( __( 'The plugin creates "%s" widget in %s. You can add and configure it there.', 'back-button-widget' ),
-				__( 'Back Button', 'back-button-widget' ),
-				'<a target="_blank" href="' . admin_url( 'widgets.php' ) . '">' . __( 'Appearance > Widgets', 'back-button-widget' ) . '</a>' ) .
-		'</p>';
-	}
-
-	/**
-	 * Print the Section text.
-	 *
-	 * @version 1.3.0
-	 * @since   1.3.0
-	 *
-	 * @todo    [maybe] mention `alg_back_button()` function as well?
-	 */
-	function print_shortcode_section_info() {
-		echo '<p>' .
-			sprintf( __( 'You can also add the button anywhere on your site with %s shortcode, e.g.: %s', 'back-button-widget' ),
-				'<code>[alg_back_button]</code>',
-				'<pre style="color:#444444;background-color:#e0e0e0;padding:10px;">[alg_back_button label="Go back"]</pre>' ) .
-		'</p>';
-	}
-
-	/**
-	 * Print the Section text.
-	 *
-	 * @version 1.3.0
-	 * @since   1.3.0
-	 */
-	function print_menu_section_info() {
-		echo '<p>' .
-			__( 'Here you can add the back button to your menu(s).', 'back-button-widget' ) .
-		'</p>';
-	}
-
-	/**
-	 * Get the settings option array and print one of its values.
-	 *
-	 * @version 1.3.0
-	 * @since   1.3.0
-	 */
-	function menu_enabled_callback() {
-		$saved_value = ( isset( $this->options['menu_enabled'] ) ? esc_attr( $this->options['menu_enabled'] ) : 'no' );
-		echo '<select id="menu_enabled" name="alg_back_button[menu_enabled]"' . apply_filters( 'alg_back_button_widget_settings', ' disabled' ) . '>' .
-				'<option value="no"'  . selected( $saved_value, 'no',  false ) . '>' . __( 'No',  'back-button-widget' ) . '</option>' .
-				'<option value="yes"' . selected( $saved_value, 'yes', false ) . '>' . __( 'Yes', 'back-button-widget' ) . '</option>' .
-			'</select>' .
-			apply_filters( 'alg_back_button_widget_settings', '<p style="background-color:white;padding:10px;">' .
-				'You will need <a target="_blank" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">Back Button Widget Pro</a> plugin to enable this section.' .
-			'</p>' );
-	}
-
-	/**
-	 * Get the settings option array and print one of its values.
-	 *
-	 * @version 1.3.0
-	 * @since   1.3.0
-	 *
-	 * @todo    [next] select2
-	 * @todo    [next] check if `! empty( $select_options )`?
-	 */
-	function menu_theme_locations_callback() {
-		$saved_values   = ( isset( $this->options['menu_theme_locations'] ) ? array_map( 'esc_attr', $this->options['menu_theme_locations'] ) : array() );
-		$select_options = '';
-		foreach ( get_registered_nav_menus() as $key => $value ) {
-			$select_options .= '<option value="' . $key . '"' . selected( in_array( $key, $saved_values ), true, false ) . '>' . $value . '</option>';
+	function output( $option ) {
+		$value    = ( isset( $this->options[ $option['id'] ] ) ?
+			( is_array( $this->options[ $option['id'] ] ) ? array_map( 'esc_attr', $this->options[ $option['id'] ] ) : esc_attr( $this->options[ $option['id'] ] ) ) :
+			$option['default'] );
+		$style    = ( isset( $option['css'] )   ? ' style="' . $option['css']   . '"' : '' );
+		$class    = ( isset( $option['class'] ) ? ' class="' . $option['class'] . '"' : '' );
+		$atts     = ( isset( $option['atts'] )  ? ' ' . $option['atts']               : '' );
+		$desc_tip = ( isset( $option['desc_tip'] )  ? ' ' . $option['desc_tip']       : '' );
+		switch ( $option['type'] ) {
+			case 'select':
+			case 'multiselect':
+				$is_multiple    = ( 'multiselect' === $option['type'] );
+				$select_options = '';
+				foreach ( $option['options'] as $id => $title ) {
+					$selected = ( $is_multiple ? selected( in_array( $id, $value ), true, false ) : selected( $value, $id, false ) );
+					$select_options .= '<option value="' . $id . '"' . $selected . '>' . $title . '</option>';
+				}
+				$field = '<select' .
+						( $is_multiple ? ' multiple' : '' ) .
+						$class .
+						$style .
+						$atts .
+						' id="' . $option['id'] . '"' .
+						' name="alg_back_button[' . $option['id'] . ']' . ( $is_multiple ? '[]' : '' ) .
+					'">' . $select_options . '</select>' . $desc_tip;
+				break;
+			default: // e.g. `text`, `number`, etc.
+				$field = '<input' .
+						$class .
+						$style .
+						$atts .
+						' type="' . $option['type'] . '"' .
+						' id="' . $option['id'] . '"' .
+						' name="alg_back_button[' . $option['id'] . ']"' .
+						' value="' . $value . '"' .
+					' />' . $desc_tip;
 		}
-		echo '<select class="widefat" multiple id="menu_theme_locations" name="alg_back_button[menu_theme_locations][]">' . $select_options . '</select>';
-		echo '<p>' .
-			sprintf( __( 'Alternatively you can use the "%s" option.', 'back-button-widget' ), __( 'Menu(s)', 'back-button-widget' ) ) . '<br>' .
-			sprintf( __( 'You can select multiple menus by holding %s key.', 'back-button-widget' ), '<code>' . __( 'Ctrl', 'back-button-widget' ) . '</code>' ) . '<br>' .
-			__( 'Button will be added as the last item in selected menu location(s).', 'back-button-widget' ) .
-		'</p>';
-	}
-
-	/**
-	 * Get the settings option array and print one of its values.
-	 *
-	 * @version 1.3.0
-	 * @since   1.3.0
-	 *
-	 * @todo    [next] select2
-	 * @todo    [next] check if `! empty( $select_options )`?
-	 */
-	function menu_ids_callback() {
-		$saved_values   = ( isset( $this->options['menu_ids'] ) ? array_map( 'esc_attr', $this->options['menu_ids'] ) : array() );
-		$select_options = '';
-		foreach ( wp_get_nav_menus() as $term ) {
-			$select_options .= '<option value="' . $term->term_id . '"' . selected( in_array( $term->term_id, $saved_values ), true, false ) . '>' . $term->name . '</option>';
+		echo $field;
+		if ( isset( $option['desc'] ) && '' !== $option['desc'] ) {
+			$desc_style = ( isset( $option['desc_css'] ) ? ' style="' . $option['desc_css'] . '"' : '' );
+			echo '<p' . $desc_style . '>' . $option['desc'] . '</p>';
 		}
-		echo '<select class="widefat" multiple id="menu_ids" name="alg_back_button[menu_ids][]">' . $select_options . '</select>';
-		echo '<p>' .
-			sprintf( __( 'Alternatively you can use the "%s" option.', 'back-button-widget' ), __( 'Menu location(s)', 'back-button-widget' ) ) . '<br>' .
-			sprintf( __( 'You can select multiple menus by holding %s key.', 'back-button-widget' ), '<code>' . __( 'Ctrl', 'back-button-widget' ) . '</code>' ) . '<br>' .
-			__( 'Button will be added as the last item in selected menu(s).', 'back-button-widget' ) .
-		'</p>';
 	}
 
 	/**
-	 * Get the settings option array and print one of its values.
+	 * section_desc.
 	 *
-	 * @version 1.3.0
-	 * @since   1.3.0
+	 * @version 1.4.0
+	 * @since   1.4.0
 	 */
-	function menu_button_callback() {
-		$value = ( isset( $this->options['menu_button'] ) ? esc_attr( $this->options['menu_button'] ) : '' );
-		echo '<input class="widefat" type="text" id="menu_button" name="alg_back_button[menu_button]" value="' . $value . '" />' .
-			'<p>' . sprintf( __( 'If empty, then the default value will be used: %s.', 'back-button-widget' ),
-				'<code>' . esc_html( '[alg_back_button label="Back" type="simple"]' ) . '</code>' ) . '</p>';
+	function section_desc( $section ) {
+		foreach ( $this->get_settings() as $option ) {
+			if ( 'section' === $option['type'] && $section['id'] === 'alg_back_button_section_' . $option['id'] && isset( $option['desc'] ) && '' !== $option['desc'] ) {
+				echo '<p>' . $option['desc'] . '</p>';
+				break;
+			}
+		}
 	}
 
 	/**
-	 * Get the settings option array and print one of its values.
+	 * get_settings.
 	 *
-	 * @version 1.3.0
-	 * @since   1.3.0
+	 * @version 1.4.0
+	 * @since   1.4.0
+	 *
+	 * @todo    [next] (desc) `section_floating_button`: better desc?
+	 * @todo    [maybe] (desc) `section_shortcode`: mention `alg_back_button()` function as well?
+	 * @todo    [maybe] (desc) `menu_replace_url_enabled`: better desc?
 	 */
-	function menu_item_template_callback() {
-		$value = ( isset( $this->options['menu_item_template'] ) ? esc_attr( $this->options['menu_item_template'] ) : '' );
-		echo '<input class="widefat" type="text" id="menu_item_template" name="alg_back_button[menu_item_template]" value="' . $value . '" />' .
-			'<p>' . sprintf( __( 'If empty, then the default value will be used: %s.', 'back-button-widget' ),
-				'<code>' . esc_html( '<li>%button%<li>' ) . '</code>' ) . '</p>';
-	}
-
-	/**
-	 * Get the settings option array and print one of its values.
-	 *
-	 * @version 1.3.0
-	 * @since   1.3.0
-	 *
-	 * @todo    [maybe] better desc?
-	 */
-	function menu_replace_url_enabled_callback() {
-		$saved_value = ( isset( $this->options['menu_replace_url_enabled'] ) ? esc_attr( $this->options['menu_replace_url_enabled'] ) : 'no' );
-		echo '<select id="menu_replace_url_enabled" name="alg_back_button[menu_replace_url_enabled]">' .
-				'<option value="no"'  . selected( $saved_value, 'no',  false ) . '>' . __( 'No',  'back-button-widget' ) . '</option>' .
-				'<option value="yes"' . selected( $saved_value, 'yes', false ) . '>' . __( 'Yes', 'back-button-widget' ) . '</option>' .
-			'</select>' .
-			'<p>' . sprintf( __( 'This is an alternative method for adding the back button: add a "Custom Link" to your menu(s) (in %s), and include %s text in the "URL".', 'back-button-widget' ),
-				'<a target="_blank" href="' . admin_url( 'nav-menus.php' ) . '">' . __( 'Appearance > Menus', 'back-button-widget' ) . '</a>',
-				'<code>' . esc_html( '[ALG_BACK_BUTTON]' ) . '</code>' ) . '</p>';
+	function get_settings() {
+		return array(
+			// Widget section
+			array(
+				'title'    => __( 'Widget', 'back-button-widget' ),
+				'type'     => 'section',
+				'id'       => 'widget',
+				'desc'     => sprintf( __( 'The plugin creates "%s" widget in %s. You can add and configure it there.', 'back-button-widget' ),
+					__( 'Back Button', 'back-button-widget' ),
+					'<a target="_blank" href="' . admin_url( 'widgets.php' ) . '">' . __( 'Appearance > Widgets', 'back-button-widget' ) . '</a>' ),
+			),
+			// Shortcode section
+			array(
+				'title'    => __( 'Shortcode', 'back-button-widget' ),
+				'type'     => 'section',
+				'id'       => 'shortcode',
+				'desc'     => sprintf( __( 'You can also add the button anywhere on your site with %s shortcode, e.g.: %s', 'back-button-widget' ),
+					'<code>[alg_back_button]</code>',
+					'<pre style="color:#444444;background-color:#e0e0e0;padding:10px;">[alg_back_button label="Go back"]</pre>' ),
+			),
+			// Menu Options section
+			array(
+				'title'    => __( 'Menu Options', 'back-button-widget' ),
+				'type'     => 'section',
+				'id'       => 'menu',
+				'desc'     => __( 'Here you can add the back button to your menu(s).', 'back-button-widget' ),
+			),
+			array(
+				'title'    => __( 'Enable section', 'back-button-widget' ),
+				'id'       => 'menu_enabled',
+				'default'  => 'no',
+				'type'     => 'select',
+				'options'  => array(
+					'no'  => __( 'No', 'back-button-widget' ),
+					'yes' => __( 'Yes', 'back-button-widget' ),
+				),
+				'atts'     => apply_filters( 'alg_back_button_widget_settings', 'disabled' ),
+				'desc'     => apply_filters( 'alg_back_button_widget_settings', 'You will need <a target="_blank" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">Back Button Widget Pro</a> plugin to enable this section.' ),
+				'desc_css' => 'background-color:white;padding:10px;',
+			),
+			array(
+				'title'    => __( 'Menu location(s)', 'back-button-widget' ),
+				'id'       => 'menu_theme_locations',
+				'default'  => array(),
+				'type'     => 'multiselect',
+				'class'    => 'widefat',
+				'options'  => get_registered_nav_menus(),
+				'desc'     => sprintf( __( 'Alternatively you can use the "%s" option.', 'back-button-widget' ), __( 'Menu(s)', 'back-button-widget' ) ) . '<br>' .
+					sprintf( __( 'You can select multiple menus by holding %s key.', 'back-button-widget' ), '<code>' . __( 'Ctrl', 'back-button-widget' ) . '</code>' ) . '<br>' .
+					__( 'Button will be added as the last item in selected menu location(s).', 'back-button-widget' ),
+			),
+			array(
+				'title'    => __( 'Menu(s)', 'back-button-widget' ),
+				'id'       => 'menu_ids',
+				'default'  => array(),
+				'type'     => 'multiselect',
+				'class'    => 'widefat',
+				'options'  => array_combine( wp_list_pluck( wp_get_nav_menus(), 'term_id' ), wp_list_pluck( wp_get_nav_menus(), 'name' ) ),
+				'desc'     => sprintf( __( 'Alternatively you can use the "%s" option.', 'back-button-widget' ), __( 'Menu location(s)', 'back-button-widget' ) ) . '<br>' .
+					sprintf( __( 'You can select multiple menus by holding %s key.', 'back-button-widget' ), '<code>' . __( 'Ctrl', 'back-button-widget' ) . '</code>' ) . '<br>' .
+					__( 'Button will be added as the last item in selected menu(s).', 'back-button-widget' ),
+			),
+			array(
+				'title'    => __( 'Button', 'back-button-widget' ),
+				'id'       => 'menu_button',
+				'default'  => '',
+				'type'     => 'text',
+				'class'    => 'widefat',
+				'desc'     => sprintf( __( 'If empty, then the default value will be used: %s.', 'back-button-widget' ),
+					'<code>' . esc_html( '[alg_back_button label="Back" type="simple"]' ) . '</code>' ),
+			),
+			array(
+				'title'    => __( 'Item template', 'back-button-widget' ),
+				'id'       => 'menu_item_template',
+				'default'  => '',
+				'type'     => 'text',
+				'class'    => 'widefat',
+				'desc'     => sprintf( __( 'If empty, then the default value will be used: %s.', 'back-button-widget' ),
+					'<code>' . esc_html( '<li>%button%<li>' ) . '</code>' ),
+			),
+			array(
+				'title'    => __( 'Replace URL', 'back-button-widget' ),
+				'id'       => 'menu_replace_url_enabled',
+				'default'  => 'no',
+				'type'     => 'select',
+				'options'  => array(
+					'no'  => __( 'No', 'back-button-widget' ),
+					'yes' => __( 'Yes', 'back-button-widget' ),
+				),
+				'desc'     => sprintf( __( 'This is an alternative method for adding the back button: add a "Custom Link" to your menu(s) (in %s), and set its "URL" to %s.', 'back-button-widget' ),
+					'<a target="_blank" href="' . admin_url( 'nav-menus.php' ) . '">' . __( 'Appearance > Menus', 'back-button-widget' ) . '</a>',
+					'<code>' . esc_html( '[ALG_BACK_BUTTON]' ) . '</code>' ),
+			),
+			// Floating Button Options section
+			array(
+				'title'    => __( 'Floating Button Options', 'back-button-widget' ),
+				'type'     => 'section',
+				'id'       => 'floating_button',
+				'desc'     => __( 'Here you can add the back button as a floating button.', 'back-button-widget' ),
+			),
+			array(
+				'title'    => __( 'Enable section', 'back-button-widget' ),
+				'id'       => 'floating_button_enabled',
+				'default'  => 'no',
+				'type'     => 'select',
+				'options'  => array(
+					'no'  => __( 'No', 'back-button-widget' ),
+					'yes' => __( 'Yes', 'back-button-widget' ),
+				),
+				'atts'     => apply_filters( 'alg_back_button_widget_settings', 'disabled' ),
+				'desc'     => apply_filters( 'alg_back_button_widget_settings', 'You will need <a target="_blank" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">Back Button Widget Pro</a> plugin to enable this section.' ),
+				'desc_css' => 'background-color:white;padding:10px;',
+			),
+			array(
+				'title'    => __( 'Label', 'back-button-widget' ),
+				'id'       => 'floating_button_label',
+				'default'  => '',
+				'type'     => 'text',
+				'class'    => 'widefat',
+				'desc'     => sprintf( __( 'If empty, then the default value will be used: %s.', 'back-button-widget' ),
+					'<code>' . esc_html( __( 'Back', 'back-button-widget' ) ) . '</code>' ),
+			),
+			array(
+				'title'    => __( 'Position', 'back-button-widget' ),
+				'id'       => 'floating_button_position',
+				'default'  => 'bottom-right',
+				'type'     => 'select',
+				'options'  => array(
+					'bottom-right' => __( 'Bottom right', 'back-button-widget' ),
+					'bottom-left'  => __( 'Bottom left', 'back-button-widget' ),
+					'top-right'    => __( 'Top right', 'back-button-widget' ),
+					'top-left'     => __( 'Top left', 'back-button-widget' ),
+				),
+			),
+			array(
+				'title'    => __( 'Horizontal margin', 'back-button-widget' ),
+				'id'       => 'floating_button_h_margin',
+				'default'  => '',
+				'type'     => 'number',
+				'atts'     => 'min="0"',
+				'desc'     => sprintf( __( 'If empty, then the default value will be used: %s px.', 'back-button-widget' ),
+					'<code>' . '40' . '</code>' ),
+				'desc_tip' => __( 'pixels', 'back-button-widget' ),
+			),
+			array(
+				'title'    => __( 'Vertical margin', 'back-button-widget' ),
+				'id'       => 'floating_button_v_margin',
+				'default'  => '',
+				'type'     => 'number',
+				'atts'     => 'min="0"',
+				'desc'     => sprintf( __( 'If empty, then the default value will be used: %s px.', 'back-button-widget' ),
+					'<code>' . '40' . '</code>' ),
+				'desc_tip' => __( 'pixels', 'back-button-widget' ),
+			),
+		);
 	}
 
 }

@@ -2,8 +2,8 @@
 Contributors: algoritmika, anbinder
 Tags: back button widget, back button
 Requires at least: 4.4
-Tested up to: 5.6
-Stable tag: 1.3.0
+Tested up to: 5.7
+Stable tag: 1.4.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,7 +19,10 @@ You can also style the button, for example output it as a simple text or as a bu
 
 = Premium Version =
 
-[Premium plugin version](https://wpfactory.com/item/back-button-widget-wordpress-plugin/) allows you to add "Back" button or link to the navigation **menu(s)**.
+[Premium plugin version](https://wpfactory.com/item/back-button-widget-wordpress-plugin/) allows you to add "Back" button or link:
+
+* To the navigation **menu(s)**.
+* As a **floating button**.
 
 = Feedback =
 
@@ -32,6 +35,12 @@ You can also style the button, for example output it as a simple text or as a bu
 2. Activate the plugin through the "Plugins" menu in WordPress.
 
 == Changelog ==
+
+= 1.4.0 - 19/04/2021 =
+* Fix - Menu Options - Replace URL - Option fixed.
+* Dev - "Floating Button Options" added.
+* Dev - Settings - Major code refactoring.
+* Tested up to: 5.7.
 
 = 1.3.0 - 01/03/2021 =
 * Dev - "Menu Options" added.

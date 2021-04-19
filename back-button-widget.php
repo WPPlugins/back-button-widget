@@ -3,7 +3,7 @@
 Plugin Name: Back Button Widget
 Plugin URI: https://wpfactory.com/item/back-button-widget-wordpress-plugin/
 Description: Back button widget for WordPress.
-Version: 1.3.0
+Version: 1.4.0
 Author: Algoritmika Ltd
 Author URI: https://algoritmika.com
 Text Domain: back-button-widget
@@ -33,7 +33,7 @@ final class Alg_Back_Button_Widget {
 	 * @var   string
 	 * @since 1.0.0
 	 */
-	public $version = '1.3.0';
+	public $version = '1.4.0';
 
 	/**
 	 * @var   Alg_Back_Button_Widget The single instance of the class
@@ -211,7 +211,7 @@ if ( ! function_exists( 'alg_back_button_widget' ) ) {
 	 *
 	 * @return  Alg_Back_Button_Widget
 	 *
-	 * @todo    [maybe] `plugins_loaded`?
+	 * @todo    [maybe] (dev) `plugins_loaded`?
 	 */
 	function alg_back_button_widget() {
 		return Alg_Back_Button_Widget::instance();
