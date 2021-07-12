@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Settings.
  *
- * @version 1.4.0
+ * @version 1.5.1
  * @since   1.3.0
  *
  * @author  Algoritmika Ltd.
@@ -204,7 +204,7 @@ class Alg_Back_Button_Settings {
 	/**
 	 * get_settings.
 	 *
-	 * @version 1.4.0
+	 * @version 1.5.1
 	 * @since   1.4.0
 	 *
 	 * @todo    [next] (desc) `section_floating_button`: better desc?
@@ -364,6 +364,28 @@ class Alg_Back_Button_Settings {
 				'desc'     => sprintf( __( 'If empty, then the default value will be used: %s px.', 'back-button-widget' ),
 					'<code>' . '40' . '</code>' ),
 				'desc_tip' => __( 'pixels', 'back-button-widget' ),
+			),
+			array(
+				'title'    => __( 'Set as shortcode', 'back-button-widget' ),
+				'id'       => 'floating_button_shortcode_enabled',
+				'default'  => 'no',
+				'type'     => 'select',
+				'options'  => array(
+					'no'  => __( 'No', 'back-button-widget' ),
+					'yes' => __( 'Yes', 'back-button-widget' ),
+				),
+				'desc'     => sprintf( __( 'When enabled, "%s" option will be ignored.', 'back-button-widget' ), __( 'Label', 'back-button-widget' ) ),
+			),
+			array(
+				'title'    => '',
+				'id'       => 'floating_button_shortcode',
+				'default'  => '',
+				'type'     => 'text',
+				'class'    => 'widefat',
+				'desc'     => sprintf( __( 'If empty, then the default value will be used: %s.', 'back-button-widget' ),
+						'<code>' . esc_html( '[alg_back_button label="Back" type="button" class="alg_back_button_floating"]' ) . '</code>' ) . '<br>' .
+					sprintf( __( 'Please note: %s shortcode attribute <strong>must</strong> include %s class.', 'back-button-widget' ),
+						'<code>class</code>', '<code>alg_back_button_floating</code>' ),
 			),
 		);
 	}
