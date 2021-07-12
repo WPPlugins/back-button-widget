@@ -1,17 +1,17 @@
-#: back-button-widget.php:159
-msgid "Settings"
-msgstr ""
-
-#: back-button-widget.php:162
-msgid "Go Pro"
-msgstr ""
-
-#: includes/alg-back-button-functions.php:32
-#: includes/alg-back-button-functions.php:56
+#: includes/alg-back-button-functions.php:43
+#: includes/alg-back-button-functions.php:71
 #: includes/class-alg-back-button-wp-widget.php:81
 #: includes/pro/class-alg-back-button-widget-pro.php:58
 #: includes/settings/class-alg-back-button-settings.php:334
 msgid "Back"
+msgstr ""
+
+#: includes/class-alg-back-button-widget.php:126
+msgid "Settings"
+msgstr ""
+
+#: includes/class-alg-back-button-widget.php:129
+msgid "Go Pro"
 msgstr ""
 
 #: includes/class-alg-back-button-wp-widget.php:26
@@ -87,6 +87,18 @@ msgstr ""
 #: includes/settings/class-alg-back-button-settings.php:301
 #: includes/settings/class-alg-back-button-settings.php:321
 msgid "Yes"
+msgstr ""
+
+#: includes/class-alg-back-button-wp-widget.php:124
+msgid "Hide on URL param"
+msgstr ""
+
+#: includes/class-alg-back-button-wp-widget.php:127
+msgid "Param name"
+msgstr ""
+
+#: includes/class-alg-back-button-wp-widget.php:133
+msgid "Param value"
 msgstr ""
 
 #: includes/settings/class-alg-back-button-settings.php:48

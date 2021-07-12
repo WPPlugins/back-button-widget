@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Functions.
  *
- * @version 1.3.0
+ * @version 1.5.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -14,9 +14,10 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	/**
 	 * alg_back_button.
 	 *
-	 * @version 1.3.0
+	 * @version 1.5.0
 	 * @since   1.0.0
 	 *
+	 * @todo    [next] (dev) move `$label` param to `$args`
 	 * @todo    [next] (dev) add `title` param
 	 * @todo    [next] (dev) https://wordpress.org/support/topic/any-way-to-edit-or-use-this-to-add-a-custom-javascript-link/
 	 * @todo    [later] (feature) disable button on "no history"
@@ -25,19 +26,32 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	 * @todo    [maybe] (dev) color picker
 	 * @todo    [maybe] (feature) option to enable/disable confirmation (and option for confirmation text)
 	 */
-	function alg_back_button( $label, $class = '', $style = '', $type = 'input', $js_func = 'back', $hide_on_front_page = 'no' ) {
-		if ( apply_filters( 'alg_back_button_widget_do_hide', false, $hide_on_front_page ) ) {
+	function alg_back_button( $label, $args = array() ) {
+		$default_args = array(
+			'class'                   => '',
+			'style'                   => '',
+			'type'                    => 'input',
+			'js_func'                 => 'back',
+			'hide_on_front_page'      => 'no',
+			'hide_on_url_param'       => '',
+			'hide_on_url_param_value' => '',
+		);
+		$args = array_replace( $default_args, $args );
+		if ( apply_filters( 'alg_back_button_widget_do_hide', false, $args ) ) {
 			return '';
 		}
 		$label       = ( '' == $label ? __( 'Back', 'back-button-widget' ) : do_shortcode( $label ) );
-		$js_function = ( 'back' === $js_func ? 'back()' : 'go(-1)' );
-		switch ( $type ) {
+		$js_function = ( 'back' === $args['js_func'] ? 'back()' : 'go(-1)' );
+		switch ( $args['type'] ) {
 			case 'href':
-				return sprintf( 'javascript:history.%s', $js_function );
+				return sprintf( 'javascript:history.%s',
+					$js_function );
 			case 'simple':
-				return sprintf( '<a href="javascript:history.%s" class="alg_back_button_simple %s" style="%s">%s</a>', $js_function, $class, $style, $label );
+				return sprintf( '<a href="javascript:history.%s" class="alg_back_button_simple %s" style="%s">%s</a>',
+					$js_function, $args['class'], $args['style'], $label );
 			default: // 'input'
-				return sprintf( '<input type="button" value="%s" class="alg_back_button_input %s" style="%s" onclick="window.history.%s" />', $label, $class, $style, $js_function );
+				return sprintf( '<input type="button" value="%s" class="alg_back_button_input %s" style="%s" onclick="window.history.%s" />',
+					$label, $args['class'], $args['style'], $js_function );
 		}
 	}
 }
@@ -46,22 +60,25 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 	/**
 	 * alg_back_button_shortcode.
 	 *
-	 * @version 1.2.4
+	 * @version 1.5.0
 	 * @since   1.0.0
 	 *
+	 * @todo    [next] (dev) remove `shortcode_atts()`?
 	 * @todo    [next] (dev) add `fa` to the widget params (and maybe to the function params as well)
 	 */
 	function alg_back_button_shortcode( $atts ) {
 		$defaults = array(
-			'label'              => __( 'Back', 'back-button-widget' ),
-			'class'              => '',
-			'style'              => '',
-			'type'               => 'input',
-			'js_func'            => 'back',
-			'hide_on_front_page' => 'no',
-			'lang'               => '',
-			'not_lang_text'      => '',
-			'fa'                 => '', // e.g. `fas fa-angle-double-left`
+			'label'                   => __( 'Back', 'back-button-widget' ),
+			'class'                   => '',
+			'style'                   => '',
+			'type'                    => 'input',
+			'js_func'                 => 'back',
+			'hide_on_front_page'      => 'no',
+			'hide_on_url_param'       => '',
+			'hide_on_url_param_value' => '',
+			'lang'                    => '',
+			'not_lang_text'           => '',
+			'fa'                      => '', // e.g. `fas fa-angle-double-left`
 		);
 		$atts = shortcode_atts( $defaults, $atts, 'alg_back_button' );
 		if ( ! empty( $atts['fa'] ) ) {
@@ -73,7 +90,7 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 		) {
 			$atts['label'] = $atts['not_lang_text'];
 		}
-		return alg_back_button( $atts['label'], $atts['class'], $atts['style'], $atts['type'], $atts['js_func'], $atts['hide_on_front_page'] );
+		return alg_back_button( $atts['label'], $atts );
 	}
 }
 add_shortcode( 'alg_back_button', 'alg_back_button_shortcode' );

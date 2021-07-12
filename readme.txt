@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: back button widget, back button
 Requires at least: 4.4
 Tested up to: 5.7
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -35,6 +35,11 @@ You can also style the button, for example output it as a simple text or as a bu
 2. Activate the plugin through the "Plugins" menu in WordPress.
 
 == Changelog ==
+
+= 1.5.0 - 12/07/2021 =
+* Dev - Widget - "Hide on URL param" options added.
+* Dev - Shortcode - `hide_on_url_param` and `hide_on_url_param_value` attributes added.
+* Dev - Code refactoring.
 
 = 1.4.0 - 19/04/2021 =
 * Fix - Menu Options - Replace URL - Option fixed.

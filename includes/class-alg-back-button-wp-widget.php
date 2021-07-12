@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - WP Widget.
  *
- * @version 1.2.0
+ * @version 1.5.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -31,27 +31,27 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	/**
 	 * Outputs the content of the widget.
 	 *
-	 * @version 1.2.0
+	 * @version 1.5.0
 	 * @since   1.0.0
 	 *
 	 * @param   array $args
 	 * @param   array $instance
 	 */
 	function widget( $args, $instance ) {
-		$button = alg_back_button(
-			$instance['button_label'],
-			$instance['button_class'],
-			$instance['button_style'],
-			$instance['button_type'],
-			$instance['button_js_func'],
-			( isset( $instance['hide_on_front_page'] ) ? $instance['hide_on_front_page'] : 'no' )
-		);
+		// Prepare function args
+		$function_args = $instance;
+		$function_args['label']   = $instance['button_label'];
+		$function_args['class']   = $instance['button_class'];
+		$function_args['style']   = $instance['button_style'];
+		$function_args['type']    = $instance['button_type'];
+		$function_args['js_func'] = $instance['button_js_func'];
+		// HTML
 		$html = '';
 		$html .= $args['before_widget'];
 		if ( ! empty( $instance['title'] ) ) {
 			$html .= $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ) . $args['after_title'];
 		}
-		$html .= $instance['before_button'] . $button . $instance['after_button'];
+		$html .= $instance['before_button'] . alg_back_button( $function_args['label'], $function_args ) . $instance['after_button'];
 		$html .= $args['after_widget'];
 		echo $html;
 	}
@@ -59,7 +59,7 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 	/**
 	 * get_widget_option_fields.
 	 *
-	 * @version 1.2.0
+	 * @version 1.5.0
 	 * @since   1.0.0
 	 */
 	function get_widget_option_fields() {
@@ -120,13 +120,27 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 					'You will need <a target="_blank" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">Back Button Widget Pro</a> plugin to use this option.' ),
 				'custom_atts' => apply_filters( 'alg_back_button_widget_settings', 'disabled' ),
 			),
+			'hide_on_url_param' => array(
+				'title'   => __( 'Hide on URL param', 'back-button-widget' ),
+				'default' => '',
+				'type'    => 'text',
+				'desc'    => __( 'Param name', 'back-button-widget' ),
+				'custom_atts' => apply_filters( 'alg_back_button_widget_settings', 'disabled' ),
+			),
+			'hide_on_url_param_value' => array(
+				'default' => '',
+				'type'    => 'text',
+				'desc'    => __( 'Param value', 'back-button-widget' ) . apply_filters( 'alg_back_button_widget_settings',
+					'<br>You will need <a target="_blank" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">Back Button Widget Pro</a> plugin to use this option.' ),
+				'custom_atts' => apply_filters( 'alg_back_button_widget_settings', 'disabled' ),
+			),
 		);
 	}
 
 	/**
 	 * Outputs the options form on admin.
 	 *
-	 * @version 1.2.0
+	 * @version 1.5.0
 	 * @since   1.0.0
 	 *
 	 * @param   array $instance The widget options
@@ -135,7 +149,7 @@ class Alg_Back_Button_WP_Widget extends WP_Widget {
 		$html = '';
 		foreach ( $this->get_widget_option_fields() as $id => $widget_option_field ) {
 			$value = ( ! empty( $instance[ $id ] ) ? $instance[ $id ] : $widget_option_field['default'] );
-			$label = sprintf( '<label for="%s">%s</label>', $this->get_field_id( $id ), $widget_option_field['title'] );
+			$label = ( isset( $widget_option_field['title'] ) ? sprintf( '<label for="%s">%s</label>', $this->get_field_id( $id ), $widget_option_field['title'] ) : '' );
 			if ( ! isset( $widget_option_field['type'] ) ) {
 				$widget_option_field['type'] = 'text';
 			}
