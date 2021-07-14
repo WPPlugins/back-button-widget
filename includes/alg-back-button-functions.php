@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Functions.
  *
- * @version 1.5.0
+ * @version 1.5.2
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -14,7 +14,7 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	/**
 	 * alg_back_button.
 	 *
-	 * @version 1.5.0
+	 * @version 1.5.2
 	 * @since   1.0.0
 	 *
 	 * @todo    [next] (dev) move `$label` param to `$args`
@@ -35,6 +35,8 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 			'hide_on_front_page'      => 'no',
 			'hide_on_url_param'       => '',
 			'hide_on_url_param_value' => '',
+			'show_on_url_param'       => '',
+			'show_on_url_param_value' => '',
 		);
 		$args = array_replace( $default_args, $args );
 		if ( apply_filters( 'alg_back_button_widget_do_hide', false, $args ) ) {
@@ -60,7 +62,7 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 	/**
 	 * alg_back_button_shortcode.
 	 *
-	 * @version 1.5.0
+	 * @version 1.5.2
 	 * @since   1.0.0
 	 *
 	 * @todo    [next] (dev) remove `shortcode_atts()`?
@@ -76,6 +78,8 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 			'hide_on_front_page'      => 'no',
 			'hide_on_url_param'       => '',
 			'hide_on_url_param_value' => '',
+			'show_on_url_param'       => '',
+			'show_on_url_param_value' => '',
 			'lang'                    => '',
 			'not_lang_text'           => '',
 			'fa'                      => '', // e.g. `fas fa-angle-double-left`

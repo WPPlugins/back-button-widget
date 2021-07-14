@@ -1,5 +1,5 @@
-#: includes/alg-back-button-functions.php:43
-#: includes/alg-back-button-functions.php:71
+#: includes/alg-back-button-functions.php:45
+#: includes/alg-back-button-functions.php:73
 #: includes/class-alg-back-button-wp-widget.php:81
 #: includes/pro/class-alg-back-button-widget-pro.php:72
 #: includes/settings/class-alg-back-button-settings.php:334

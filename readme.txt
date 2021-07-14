@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: back button widget, back button
 Requires at least: 4.4
 Tested up to: 5.7
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -35,6 +35,9 @@ You can also style the button, for example output it as a simple text or as a bu
 2. Activate the plugin through the "Plugins" menu in WordPress.
 
 == Changelog ==
+
+= 1.5.2 - 14/07/2021 =
+* Dev - Shortcode - `show_on_url_param` and `show_on_url_param_value` attributes added.
 
 = 1.5.1 - 12/07/2021 =
 * Dev - Floating Button - "Set as shortcode" options added.
