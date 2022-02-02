@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Main Class.
  *
- * @version 1.5.0
+ * @version 1.5.3
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -49,7 +49,7 @@ final class Alg_Back_Button_Widget {
 	/**
 	 * Alg_Back_Button_Widget Constructor.
 	 *
-	 * @version 1.5.0
+	 * @version 1.5.3
 	 * @since   1.0.0
 	 *
 	 * @access  public
@@ -72,6 +72,26 @@ final class Alg_Back_Button_Widget {
 			$this->admin();
 		}
 
+		// Fontawesome
+		add_action( 'wp_head', array( $this, 'fontawesome' ) );
+
+	}
+
+	/**
+	 * fontawesome.
+	 *
+	 * @version 1.5.3
+	 * @since   1.5.3
+	 *
+	 * @see     https://cdnjs.com/libraries/font-awesome
+	 *
+	 * @todo    [next] (dev) `$this->options`?
+	 */
+	function fontawesome() {
+		$options = get_option( 'alg_back_button', array() );
+		if ( ! empty( $options['fontawesome_enabled'] ) && 'yes' === $options['fontawesome_enabled'] && ! empty( $options['fontawesome_url'] ) ) {
+			?><link rel="stylesheet" href="<?php echo $options['fontawesome_url']; ?>" crossorigin="anonymous" referrerpolicy="no-referrer" /><?php
+		}
 	}
 
 	/**

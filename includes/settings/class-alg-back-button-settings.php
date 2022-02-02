@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Settings.
  *
- * @version 1.5.1
+ * @version 1.5.3
  * @since   1.3.0
  *
  * @author  Algoritmika Ltd.
@@ -146,10 +146,10 @@ class Alg_Back_Button_Settings {
 		$value    = ( isset( $this->options[ $option['id'] ] ) ?
 			( is_array( $this->options[ $option['id'] ] ) ? array_map( 'esc_attr', $this->options[ $option['id'] ] ) : esc_attr( $this->options[ $option['id'] ] ) ) :
 			$option['default'] );
-		$style    = ( isset( $option['css'] )   ? ' style="' . $option['css']   . '"' : '' );
-		$class    = ( isset( $option['class'] ) ? ' class="' . $option['class'] . '"' : '' );
-		$atts     = ( isset( $option['atts'] )  ? ' ' . $option['atts']               : '' );
-		$desc_tip = ( isset( $option['desc_tip'] )  ? ' ' . $option['desc_tip']       : '' );
+		$style    = ( isset( $option['css'] )       ? ' style="' . $option['css']   . '"' : '' );
+		$class    = ( isset( $option['class'] )     ? ' class="' . $option['class'] . '"' : '' );
+		$atts     = ( isset( $option['atts'] )      ? ' ' . $option['atts']               : '' );
+		$desc_tip = ( isset( $option['desc_tip'] )  ? ' ' . $option['desc_tip']           : '' );
 		switch ( $option['type'] ) {
 			case 'select':
 			case 'multiselect':
@@ -204,9 +204,10 @@ class Alg_Back_Button_Settings {
 	/**
 	 * get_settings.
 	 *
-	 * @version 1.5.1
+	 * @version 1.5.3
 	 * @since   1.4.0
 	 *
+	 * @todo    [next] (desc) `fontawesome`: better desc?
 	 * @todo    [next] (desc) `section_floating_button`: better desc?
 	 * @todo    [maybe] (desc) `section_shortcode`: mention `alg_back_button()` function as well?
 	 * @todo    [maybe] (desc) `menu_replace_url_enabled`: better desc?
@@ -386,6 +387,32 @@ class Alg_Back_Button_Settings {
 						'<code>' . esc_html( '[alg_back_button label="Back" type="button" class="alg_back_button_floating"]' ) . '</code>' ) . '<br>' .
 					sprintf( __( 'Please note: %s shortcode attribute <strong>must</strong> include %s class.', 'back-button-widget' ),
 						'<code>class</code>', '<code>alg_back_button_floating</code>' ),
+			),
+			// Font Awesome section
+			array(
+				'title'    => __( 'Font Awesome', 'back-button-widget' ),
+				'type'     => 'section',
+				'id'       => 'fontawesome',
+				'desc'     => sprintf( __( 'If you are not loading Font Awesome anywhere else on your site, and using icon in the button, e.g. %s, you can load it here.', 'back-button-widget' ),
+					'<code>[alg_back_button fa="fas fa-angle-double-left"]</code>' ),
+			),
+			array(
+				'title'    => __( 'Load', 'back-button-widget' ),
+				'id'       => 'fontawesome_enabled',
+				'default'  => 'no',
+				'type'     => 'select',
+				'options'  => array(
+					'no'  => __( 'No', 'back-button-widget' ),
+					'yes' => __( 'Yes', 'back-button-widget' ),
+				),
+			),
+			array(
+				'title'    => __( 'URL', 'back-button-widget' ),
+				'id'       => 'fontawesome_url',
+				'default'  => '//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css',
+				'type'     => 'text',
+				'desc'     => sprintf( __( 'E.g.: %s', 'back-button-widget' ), '<code>//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css</code>' ),
+				'css'      => 'width:100%;',
 			),
 		);
 	}
